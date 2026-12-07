@@ -1,0 +1,573 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Exercise Transition/Animation</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    overflow: hidden;
+    color: white;
+}
+
+.world {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+    transition: background 1s ease;
+}
+
+/* FOUR DIMENSIONS */
+
+.world.city {
+    background: linear-gradient(#101b40, #315e9b 55%, #182d43 56%);
+}
+
+.world.beach {
+    background: linear-gradient(#43b9e9, #b9edfa 55%, #e6cb91 56%);
+}
+
+.world.frozen {
+    background: linear-gradient(#29466e, #b9d8ed 55%, #e8f8ff 56%);
+}
+
+.world.galaxy {
+    background: radial-gradient(ellipse, #552e83, #17103c 65%, #030718);
+}
+
+/* HEADER */
+
+header {
+    position: absolute;
+    z-index: 15;
+    top: 25px;
+    left: 5%;
+    right: 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.heading {
+    font-size: 23px;
+    font-weight: 900;
+    letter-spacing: 1px;
+}
+
+.dimension {
+    padding: 12px 20px;
+    background: #07132999;
+    border: 1px solid #ffffff66;
+    border-radius: 30px;
+    backdrop-filter: blur(10px);
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+
+
+.sun {
+    position: absolute;
+    top: 17%;
+    right: 15%;
+    width: 100px;
+    height: 100px;
+    background: #fff1ad;
+    border-radius: 50%;
+    box-shadow: 0 0 65px #fff1ad;
+}
+
+.world.galaxy .sun {
+    background: #c08aff;
+    box-shadow: 0 0 80px #a44dff;
+}
+
+
+
+.cloud {
+    position: absolute;
+    top: 20%;
+    left: -200px;
+    font-size: 85px;
+    opacity: .8;
+    animation: clouds 35s linear infinite;
+}
+
+.cloud.two {
+    top: 35%;
+    animation-delay: -17s;
+    font-size: 65px;
+}
+
+@keyframes clouds {
+    from { transform: translateX(0); }
+    to { transform: translateX(150vw); }
+}
+
+
+
+.mountains {
+    position: absolute;
+    bottom: 30%;
+    width: 100%;
+    height: 220px;
+    background: #476f77;
+    clip-path: polygon(
+        0 100%, 15% 25%, 30% 100%,
+        48% 0, 70% 100%, 85% 20%, 100% 100%
+    );
+}
+
+.world.city .mountains,
+.world.beach .mountains,
+.world.galaxy .mountains {
+    display: none;
+}
+
+
+
+.buildings {
+    position: absolute;
+    bottom: 30%;
+    width: 100%;
+    height: 180px;
+    display: flex;
+    align-items: flex-end;
+    gap: 8px;
+}
+
+.buildings div {
+    flex: 1;
+    height: 80%;
+    background: #192b43;
+}
+
+.buildings div:nth-child(even) {
+    height: 100%;
+}
+
+.world.beach .buildings,
+.world.frozen .buildings,
+.world.galaxy .buildings {
+    display: none;
+}
+
+/* GALAXY STARS */
+
+.stars {
+    position: absolute;
+    inset: 0;
+    display: none;
+    background-image:
+        radial-gradient(2px 2px at 10% 20%, white, transparent),
+        radial-gradient(2px 2px at 30% 50%, white, transparent),
+        radial-gradient(2px 2px at 60% 25%, white, transparent),
+        radial-gradient(2px 2px at 80% 60%, white, transparent);
+    background-size: 150px 130px;
+    animation: twinkle 2s infinite alternate;
+}
+
+.world.galaxy .stars {
+    display: block;
+}
+
+@keyframes twinkle {
+    from { opacity: .3; }
+    to { opacity: 1; }
+}
+
+/* ROAD */
+
+.road {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 30%;
+    background: #303b48;
+    border-top: 8px solid #ddd;
+}
+
+.road::after {
+    content: "";
+    position: absolute;
+    top: 55%;
+    width: 100%;
+    border-top: 6px dashed white;
+}
+
+.world.beach .road {
+    background: #e2c58e;
+}
+
+.world.frozen .road {
+    background: #c4e6f3;
+}
+
+.world.galaxy .road {
+    background: #17132c;
+    border-color: #a95aff;
+}
+
+.world.galaxy .road::after {
+    border-color: #d5a5ff;
+}
+
+/* CAR */
+
+.car {
+    position: absolute;
+    z-index: 10;
+    bottom: 24%;
+    left: -350px;
+    width: 300px;
+    height: 130px;
+    animation: drive 3.8s linear infinite;
+}
+
+.car-body {
+    position: absolute;
+    bottom: 22px;
+    left: 5px;
+    width: 290px;
+    height: 65px;
+    border: 3px solid #b8e9ff;
+    border-radius: 65px 85px 20px 20px;
+    background: linear-gradient(#54caff, #0876d9 60%, #064a9a);
+    box-shadow: 0 0 25px #168cff;
+}
+
+
+
+.car-window {
+    position: absolute;
+    z-index: 3;
+    left: 65px;
+    top: -42px;
+    width: 150px;
+    height: 48px;
+    background: linear-gradient(135deg, #bdeeff, #1474bd);
+    clip-path: polygon(20% 0, 80% 0, 100% 100%, 0 100%);
+    overflow: hidden;
+}
+
+
+
+.driver {
+    position: absolute;
+    left: 50%;
+    bottom: -2px;
+    transform: translateX(-50%);
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 2px solid white;
+    background: white;
+}
+
+.driver img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+
+
+.siren {
+    position: absolute;
+    z-index: 15;
+    top: -57px;
+    left: 119px;
+    width: 62px;
+    height: 15px;
+    background: #202b3c;
+    border: 2px solid #dcecff;
+    border-radius: 5px;
+    display: flex;
+    overflow: hidden;
+    box-shadow: 0 0 8px white;
+}
+
+.siren-light {
+    width: 50%;
+    height: 100%;
+}
+
+.siren-red {
+    background: red;
+    animation: redFlash .5s infinite alternate;
+}
+
+.siren-blue {
+    background: blue;
+    animation: blueFlash .5s infinite alternate;
+}
+
+@keyframes redFlash {
+    from {
+        opacity: 1;
+        box-shadow: 0 0 18px red;
+    }
+    to {
+        opacity: .2;
+        box-shadow: none;
+    }
+}
+
+@keyframes blueFlash {
+    from {
+        opacity: .2;
+        box-shadow: none;
+    }
+    to {
+        opacity: 1;
+        box-shadow: 0 0 18px blue;
+    }
+}
+
+/* HEADLIGHT */
+
+.car-body::after {
+    content: "";
+    position: absolute;
+    right: -7px;
+    top: 28px;
+    width: 15px;
+    height: 15px;
+    background: #fff4a5;
+    border-radius: 50%;
+    box-shadow: 0 0 18px yellow;
+}
+
+/* WHEELS */
+
+.wheel {
+    position: absolute;
+    z-index: 12;
+    bottom: 0;
+    width: 68px;
+    height: 68px;
+    background: #10151d;
+    border: 5px solid #aab9c9;
+    border-radius: 50%;
+    overflow: hidden;
+    animation: spin .35s linear infinite;
+}
+
+.wheel img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+.wheel.back {
+    left: 30px;
+}
+
+.wheel.front {
+    right: 30px;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+
+
+@keyframes drive {
+    0% {
+        left: -350px;
+        transform: translateY(0);
+    }
+
+    10% {
+        transform: translateY(-4px);
+    }
+
+    90% {
+        transform: translateY(-4px);
+    }
+
+    100% {
+        left: calc(100% + 350px);
+        transform: translateY(0);
+    }
+}
+
+
+
+.fade {
+    position: absolute;
+    z-index: 20;
+    inset: 0;
+    background: #020719;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .35s ease;
+}
+
+.fade.active {
+    opacity: 1;
+}
+
+/* MOBILE */
+
+@media(max-width: 600px) {
+    .heading {
+        font-size: 16px;
+    }
+
+    .dimension {
+        font-size: 9px;
+        padding: 9px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="world city" id="world">
+
+    <div class="stars"></div>
+    <div class="sun"></div>
+
+    <div class="cloud">☁️</div>
+    <div class="cloud two">☁️</div>
+
+    <div class="mountains"></div>
+
+    <div class="buildings">
+        <div></div><div></div><div></div>
+        <div></div><div></div><div></div>
+        <div></div><div></div>
+    </div>
+
+    <header>
+        <div class="heading">
+            Exercise Transition/Animation
+        </div>
+
+        <div class="dimension" id="dimension">
+            DIMENSION 01 — CITY
+        </div>
+    </header>
+
+    
+
+    <div class="car" id="car">
+
+        
+
+        <div class="siren">
+            <div class="siren-light siren-red"></div>
+            <div class="siren-light siren-blue"></div>
+        </div>
+
+        <!-- CAR BODY -->
+
+        <div class="car-body">
+            <div class="car-window">
+                <div class="driver">
+                    <img src="logo.png.jpg" alt="Driver">
+                </div>
+            </div>
+        </div>
+
+        <!-- WHEELS -->
+
+        <div class="wheel back">
+            <img src="logo.png.jpg" alt="My Picture">
+        </div>
+
+        <div class="wheel front">
+            <img src="logo.png.jpg" alt="My Picture">
+        </div>
+
+    </div>
+
+    <div class="road"></div>
+    <div class="fade" id="fade"></div>
+
+</div>
+
+<script>
+const world = document.getElementById("world");
+const dimension = document.getElementById("dimension");
+const fade = document.getElementById("fade");
+const car = document.getElementById("car");
+
+const dimensions = [
+    { name: "DIMENSION 01 — CITY", className: "city" },
+    { name: "DIMENSION 02 — BEACH", className: "beach" },
+    { name: "DIMENSION 03 — FROZEN WORLD", className: "frozen" },
+    { name: "DIMENSION 04 — GALAXY", className: "galaxy" }
+];
+
+let current = 0;
+let changing = false;
+let transitionTriggered = false;
+
+function nextDimension() {
+    if (changing) return;
+
+    changing = true;
+
+    current = (current + 1) % dimensions.length;
+
+    const next = dimensions[current];
+
+    fade.classList.add("active");
+
+    world.className = "world " + next.className;
+    dimension.textContent = next.name;
+
+    requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+            fade.classList.remove("active");
+            changing = false;
+        });
+    });
+}
+
+
+
+function checkCarPosition() {
+    const carRect = car.getBoundingClientRect();
+
+    if (
+        carRect.left >= window.innerWidth &&
+        !transitionTriggered
+    ) {
+        transitionTriggered = true;
+        nextDimension();
+    }
+
+    
+    if (
+        transitionTriggered &&
+        carRect.right < 0
+    ) {
+        transitionTriggered = false;
+    }
+
+    requestAnimationFrame(checkCarPosition);
+}
+
+checkCarPosition();
+</script>
+
+</body>
+</html>
